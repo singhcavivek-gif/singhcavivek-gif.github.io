@@ -3,213 +3,294 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vivek Singh | Data Analyst, Credit Risk</title>
-<meta name="description" content="Vivek Singh: Data Analyst with 4.5 years in credit risk analytics, IFRS 9 PD scorecards, fraud analytics, SQL, Python, SAS and Power BI. Based in Bengaluru.">
+<title>Vivek Singh | Data Analyst, Credit Risk: Candidate Dashboard</title>
+<meta name="description" content="Vivek Singh, Data Analyst (credit risk, IFRS 9, fraud analytics, SQL, Python, SAS, Power BI), Bengaluru. Candidate dashboard: impact, career timeline, skills evidence and case studies.">
 <meta property="og:title" content="Vivek Singh | Data Analyst, Credit Risk">
-<meta property="og:description" content="4.5 years turning portfolio data into risk decisions: IFRS 9 PD scorecards, Economic Capital modelling, fraud analytics, Power BI.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231e3a5f'/><text x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'>VS</text></svg>">
+<meta property="og:description" content="Fraud down 22% on 5M+ transactions · Economic Capital model at 86% accuracy · IFRS 9 PD scorecards · Power BI KPI automation.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232370cd'/><text x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'>VS</text></svg>">
 <style>
   :root {
-    --ink: #16202c; --muted: #5a6675; --line: #e3e7ec; --bg: #f7f8fa; --card: #ffffff;
-    --accent: #1e5aa8; --accent-soft: #e8f0fa; --navy: #1e3a5f;
+    color-scheme: light;
+    --bg: #f3f5f8; --card: #ffffff; --line: #e4e8ee; --grid: #eef1f5;
+    --text: #191919; --text-2: #5f6670; --text-3: #8a919b;
+    --series-1: #257de0; --muted-mark: #c3ccd8; --accent-soft: #e7f0fc; --accent-ink: #1b64be;
+    --good: #0a7d24; --good-soft: #e3f4e6;
+    --shadow: 0 1px 2px rgba(16,24,40,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #111315; --card: #191b1e; --line: #2a2e33; --grid: #23272b;
+      --text: #efefef; --text-2: #a4a9b0; --text-3: #7c828a;
+      --series-1: #338ced; --muted-mark: #434b55; --accent-soft: #16283f; --accent-ink: #84b9f3;
+      --good: #3fc25a; --good-soft: #15291a;
+      --shadow: none;
+    }
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; font-size: 15px; }
+  a { color: var(--accent-ink); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 20px 40px; }
 
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
-  nav .brand { font-weight: 700; color: var(--navy); letter-spacing: .2px; }
-  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font-size: 14.5px; }
-  nav ul a { color: var(--muted); }
-  nav ul a:hover { color: var(--ink); text-decoration: none; }
+  /* Header */
+  .top { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; box-shadow: var(--shadow); }
+  .who h1 { margin: 0; font-size: 26px; line-height: 1.2; }
+  .who .role { margin: 2px 0 10px; color: var(--text-2); font-size: 15.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+  .chip.good { background: var(--good-soft); color: var(--good); }
+  .chip.good::before { content: "● "; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 9px; font-weight: 600; font-size: 14px; text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--card); }
+  .btn.primary { background: var(--series-1); border-color: var(--series-1); color: #fff; }
+  .btn:hover { filter: brightness(.96); }
 
-  header.hero { background: linear-gradient(135deg, #1e3a5f 0%, #1e5aa8 100%); color: #fff; padding: 84px 0 72px; }
-  .hero .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 13px; opacity: .8; margin: 0 0 10px; }
-  .hero h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; margin: 0 0 14px; }
-  .hero .lead { font-size: clamp(17px, 2.2vw, 20px); max-width: 700px; opacity: .93; margin: 0 0 28px; }
-  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; }
-  .btn.primary { background: #fff; color: var(--navy); }
-  .btn.ghost { border: 1px solid rgba(255,255,255,.55); color: #fff; }
-  .btn:hover { text-decoration: none; opacity: .92; }
-  .hero .meta { margin-top: 26px; font-size: 14.5px; opacity: .85; }
+  /* Grid */
+  .grid { display: grid; gap: 14px; margin-top: 14px; }
+  .kpis { grid-template-columns: repeat(6, 1fr); }
+  .row2 { grid-template-columns: 1.05fr 1.35fr 1fr; }
+  .row3 { grid-template-columns: 1.6fr 1fr; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); min-width: 0; }
+  .card h2 { margin: 0 0 2px; font-size: 14px; text-transform: uppercase; letter-spacing: .6px; color: var(--text-2); }
+  .card .sub { margin: 0 0 12px; font-size: 13px; color: var(--text-3); }
 
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: -38px; }
-  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: 0 6px 20px rgba(22,32,44,.06); }
-  .stat b { display: block; font-size: 30px; color: var(--accent); line-height: 1.1; }
-  .stat span { font-size: 14px; color: var(--muted); }
+  /* KPI tiles */
+  .kpi .v { font-size: 30px; font-weight: 700; line-height: 1.1; letter-spacing: -.5px; }
+  .kpi .l { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+  .kpi .s { font-size: 12px; color: var(--text-3); margin-top: 6px; }
+  .kpi .v .unit { font-size: 16px; font-weight: 600; color: var(--text-2); margin-left: 2px; }
 
-  section { padding: 64px 0 8px; }
-  h2 { font-size: 26px; margin: 0 0 22px; color: var(--navy); }
-  h2::after { content: ""; display: block; width: 44px; height: 3px; background: var(--accent); margin-top: 8px; border-radius: 2px; }
-  .about p { max-width: 780px; font-size: 17px; color: #2b3644; }
+  /* Charts */
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .axis text, .tick { fill: var(--text-3); font-size: 11px; }
+  .lbl { fill: var(--text); font-size: 12.5px; }
+  .lbl-2 { fill: var(--text-2); font-size: 11.5px; }
+  .val { fill: var(--text); font-size: 12.5px; font-weight: 700; }
+  .gridline { stroke: var(--grid); stroke-width: 1; }
+  .baseline { stroke: var(--line); stroke-width: 1; }
+  .hit { fill: transparent; cursor: default; }
+  .hit:hover + .mark, .mark.on { filter: brightness(1.08); }
 
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .skill-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-  .skill-card h3 { margin: 0 0 12px; font-size: 16px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tag { background: var(--accent-soft); color: var(--accent); font-size: 13.5px; padding: 4px 10px; border-radius: 999px; font-weight: 500; }
+  /* Fit card */
+  .fit dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; font-size: 14px; }
+  .fit dt { color: var(--text-3); font-size: 12.5px; text-transform: uppercase; letter-spacing: .4px; padding-top: 1px; }
+  .fit dd { margin: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12.5px; padding: 2px 8px; border-radius: 6px; background: var(--grid); color: var(--text); }
 
-  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
-  .project { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; }
-  .project .metric { font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1.1; }
-  .project .metric small { font-size: 14px; color: var(--muted); font-weight: 500; }
-  .project h3 { margin: 10px 0 8px; font-size: 17px; }
-  .project p { margin: 0 0 14px; color: #3a4554; font-size: 15px; }
-  .project .tags { margin-top: auto; }
+  /* Matrix */
+  table.matrix { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .matrix th { font-weight: 600; color: var(--text-2); font-size: 12px; text-align: center; padding: 0 6px 8px; }
+  .matrix th:first-child { text-align: left; }
+  .matrix td { border-top: 1px solid var(--grid); padding: 6px; text-align: center; }
+  .matrix td:first-child { text-align: left; }
+  .matrix .grp td { border-top: 1px solid var(--line); color: var(--text-3); font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; padding-top: 10px; }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--series-1); vertical-align: middle; }
+  .none { color: var(--muted-mark); }
+  .matrix .cnt { color: var(--text-3); font-size: 12px; }
 
-  .timeline { border-left: 2px solid var(--line); margin-left: 6px; }
-  .job { position: relative; padding: 0 0 34px 28px; }
-  .job::before { content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); }
-  .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; }
-  .job h3 { margin: 0; font-size: 18px; }
-  .job .org { color: var(--muted); font-weight: 500; }
-  .job .when { font-size: 14px; color: var(--muted); white-space: nowrap; }
-  .job .focus { font-size: 14px; color: var(--accent); margin: 2px 0 8px; font-weight: 500; }
-  .job ul { margin: 8px 0 0; padding-left: 18px; color: #2f3a48; }
-  .job li { margin-bottom: 5px; }
+  /* Model card */
+  .model .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .model .big { font-size: 34px; font-weight: 700; line-height: 1; }
+  .model .cap { font-size: 12.5px; color: var(--text-2); margin-top: 4px; }
+  .meter { height: 8px; border-radius: 4px; background: var(--grid); overflow: hidden; margin-top: 8px; }
+  .meter > span { display: block; height: 100%; border-radius: 4px; background: var(--series-1); }
+  .model ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+  .model li { margin-bottom: 4px; }
 
-  .edu { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
-  .edu h3 { margin: 0 0 4px; font-size: 17px; }
-  .edu p { margin: 0; color: var(--muted); }
+  /* Case studies */
+  .cases { grid-template-columns: repeat(3, 1fr); }
+  .case .res { font-size: 22px; font-weight: 700; }
+  .case .res small { font-size: 13px; color: var(--text-2); font-weight: 500; }
+  .case h3 { margin: 4px 0 8px; font-size: 15.5px; }
+  .case dl { margin: 0; display: grid; grid-template-columns: 64px 1fr; gap: 4px 8px; font-size: 13.5px; }
+  .case dt { color: var(--text-3); font-size: 11.5px; text-transform: uppercase; letter-spacing: .4px; padding-top: 2px; }
+  .case dd { margin: 0; }
+  .case .tags { margin-top: 10px; }
 
-  .contact { background: var(--navy); color: #fff; border-radius: 16px; padding: 40px; margin: 64px 0 40px; text-align: center; }
-  .contact h2 { color: #fff; }
-  .contact h2::after { margin: 8px auto 0; background: #fff; }
-  .contact p { opacity: .9; max-width: 620px; margin: 0 auto 22px; }
-  .contact .btns { justify-content: center; }
+  /* Experience details */
+  details { border-top: 1px solid var(--grid); padding: 10px 0; }
+  details:first-of-type { border-top: 0; }
+  summary { cursor: pointer; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▸"; color: var(--text-3); margin-right: 6px; }
+  details[open] summary::before { content: "▾"; }
+  summary .when { color: var(--text-3); font-weight: 500; font-size: 13.5px; }
+  details ul { margin: 8px 0 2px; padding-left: 22px; font-size: 14px; color: var(--text); }
+  details li { margin-bottom: 4px; }
 
-  footer { text-align: center; color: var(--muted); font-size: 13.5px; padding: 0 0 36px; }
+  .tip { position: fixed; pointer-events: none; background: var(--text); color: var(--card); font-size: 12.5px; padding: 6px 9px; border-radius: 7px; max-width: 260px; opacity: 0; transition: opacity .08s; z-index: 50; }
+  footer { text-align: center; color: var(--text-3); font-size: 12.5px; margin-top: 24px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-  @media (max-width: 760px) {
-    nav ul { display: none; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .contact { padding: 30px 20px; }
+  @media (max-width: 1100px) {
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .row2 { grid-template-columns: 1fr 1fr; }
+    .row2 .fit { grid-column: 1 / -1; }
+    .cases { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .top { grid-template-columns: 1fr; }
+    .actions { justify-content: flex-start; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .row2, .row3, .cases { grid-template-columns: 1fr; }
+    .kpi .v { font-size: 26px; }
   }
   @media print {
-    nav, .btns { display: none; }
-    header.hero { background: none; color: var(--ink); padding: 20px 0; }
-    .stats { margin-top: 0; }
+    body { background: #fff; }
+    .actions { display: none; }
+    .card, .top { box-shadow: none; break-inside: avoid; }
   }
 </style>
 </head>
 <body>
-
-<nav>
-  <div class="wrap">
-    <span class="brand">Vivek Singh</span>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#impact">Impact</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Data Analyst · Credit Risk</p>
-    <h1>Vivek Singh</h1>
-    <p class="lead">4.5 years turning portfolio and operations data into risk decisions: IFRS 9 PD scorecards, Economic Capital modelling, fraud analytics and automated Power BI reporting.</p>
-    <div class="btns">
-      <a class="btn primary" href="mailto:singhcavivek@gmail.com">Email me</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/vivek-singh-07110a173/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="#experience">View experience</a>
-    </div>
-    <p class="meta">Bengaluru, India · Open to on-site, hybrid and remote roles</p>
-  </div>
-</header>
-
 <div class="wrap">
-  <div class="stats">
-    <div class="stat"><b>4.5 yrs</b><span>in data &amp; risk analytics</span></div>
-    <div class="stat"><b>5M+</b><span>transactions analysed for fraud</span></div>
-    <div class="stat"><b>86%</b><span>Economic Capital model accuracy</span></div>
-    <div class="stat"><b>100%</b><span>of active portfolios on standard KPIs</span></div>
-  </div>
 
-  <section id="about" class="about">
-    <h2>About</h2>
-    <p>I'm a Data Analyst with 4.5 years of experience in credit risk modelling, portfolio risk management and predictive modelling. I build ETL pipelines, models and dashboards with SQL, Python, SAS and Power BI, working within IFRS 9 frameworks to turn data into actionable insight for credit risk management.</p>
-    <p>Before credit risk, I spent four years at Reliance Industries using Power BI and root cause analysis to speed up service operations, and started out building Excel-based trackers and MIS reports.</p>
+  <!-- Header: who, what, availability -->
+  <header class="top">
+    <div class="who">
+      <h1>Vivek Singh</h1>
+      <p class="role">Data Analyst · Credit Risk &amp; Fraud Analytics · SQL · Python · SAS · Power BI</p>
+      <div class="chips">
+        <span class="chip good">Open to opportunities</span>
+        <span class="chip">4.5 yrs experience</span>
+        <span class="chip">Bengaluru · on-site / hybrid / remote</span>
+        <span class="chip">Notice: 1 month</span>
+      </div>
+    </div>
+    <nav class="actions" aria-label="Contact">
+      <a class="btn primary" href="mailto:singhcavivek@gmail.com">✉ Email</a>
+      <a class="btn" href="https://www.linkedin.com/in/vivek-singh-07110a173/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/singhcavivek-gif" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <!-- KPI row -->
+  <section class="grid kpis" aria-label="Headline numbers">
+    <div class="card kpi"><div class="v">4.5<span class="unit">yrs</span></div><div class="l">Analytics experience</div><div class="s">Credit risk · operations · MIS</div></div>
+    <div class="card kpi"><div class="v">5M+</div><div class="l">Transactions analysed</div><div class="s">Fraud pattern analysis, SQL + Python</div></div>
+    <div class="card kpi"><div class="v">−22<span class="unit">%</span></div><div class="l">Fraudulent transactions</div><div class="s">Intelligic Software</div></div>
+    <div class="card kpi"><div class="v">86<span class="unit">%</span></div><div class="l">Economic Capital model accuracy</div><div class="s">Random Forest · 11% MAPE</div></div>
+    <div class="card kpi"><div class="v">−25<span class="unit">%</span></div><div class="l">Ticket closure time</div><div class="s">Root cause analysis, Reliance</div></div>
+    <div class="card kpi"><div class="v">100<span class="unit">%</span></div><div class="l">Active portfolios on standard KPIs</div><div class="s">Performance · delinquency · loss</div></div>
   </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills">
-      <div class="skill-card">
-        <h3>Programming &amp; Data</h3>
-        <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">SAS</span><span class="tag">ETL</span><span class="tag">Data Cleaning &amp; Validation</span></div>
-      </div>
-      <div class="skill-card">
-        <h3>Credit Risk &amp; Modelling</h3>
-        <div class="tags"><span class="tag">PD Scorecards</span><span class="tag">IFRS 9</span><span class="tag">Economic Capital</span><span class="tag">Portfolio Monitoring</span><span class="tag">Delinquency &amp; DPD</span><span class="tag">Credit Risk KPIs</span><span class="tag">Fraud Pattern Analysis</span></div>
-      </div>
-      <div class="skill-card">
-        <h3>BI &amp; Reporting</h3>
-        <div class="tags"><span class="tag">Power BI</span><span class="tag">Advanced Excel</span><span class="tag">Power Query</span><span class="tag">PivotTables</span><span class="tag">KPI Dashboards</span><span class="tag">MIS Reporting</span><span class="tag">Root Cause Analysis</span></div>
-      </div>
-      <div class="skill-card">
-        <h3>ML, Statistics &amp; Analytics</h3>
-        <div class="tags"><span class="tag">Linear Regression</span><span class="tag">Random Forest</span><span class="tag">Accuracy / MAPE</span><span class="tag">Predictive Modelling</span><span class="tag">Customer Segmentation</span><span class="tag">Cohort Analysis</span><span class="tag">A/B Testing</span><span class="tag">Funnel &amp; Trend Analysis</span></div>
-      </div>
+  <!-- Impact · Timeline · Fit -->
+  <section class="grid row2">
+    <div class="card">
+      <h2>Measured impact</h2>
+      <p class="sub">Reduction achieved, % (from resume)</p>
+      <svg id="impact" viewBox="0 0 360 250" role="img" aria-labelledby="impact-t"><title id="impact-t">Measured impact: ticket closure time down 25%, fraudulent transactions down 22%, service pendency down 15%</title></svg>
+      <table class="sr"><caption>Measured impact</caption><tr><th>Outcome</th><th>Reduction</th><th>Where</th></tr>
+        <tr><td>Ticket closure time</td><td>25%</td><td>Reliance Industries</td></tr>
+        <tr><td>Fraudulent transactions</td><td>22%</td><td>Intelligic Software</td></tr>
+        <tr><td>Service pendency</td><td>15%</td><td>Reliance Industries</td></tr></table>
+    </div>
+
+    <div class="card">
+      <h2>Career timeline</h2>
+      <p class="sub">Roles by tenure; current role highlighted</p>
+      <svg id="timeline" viewBox="0 0 480 250" role="img" aria-labelledby="tl-t"><title id="tl-t">Career: Project Coordinator at Veloce Tech Aug 2020 to May 2021; Data Analyst at Reliance Industries Aug 2021 to May 2025; Data Analyst at Intelligic Software Jun 2025 to present</title></svg>
+    </div>
+
+    <div class="card fit">
+      <h2>Fit at a glance</h2>
+      <p class="sub">What I'm looking for and bring</p>
+      <dl>
+        <dt>Roles</dt><dd>Data Analyst · Credit Risk Analyst · Risk / Fraud Analytics</dd>
+        <dt>Domain</dt><dd>Lending &amp; portfolio risk (wholesale + retail), fraud, service operations</dd>
+        <dt>Frameworks</dt><dd>IFRS 9 · PD scorecards · Economic Capital</dd>
+        <dt>Core stack</dt><dd><div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">SAS</span><span class="tag">Power BI</span><span class="tag">Excel</span></div></dd>
+        <dt>Location</dt><dd>Bengaluru · on-site, hybrid or remote</dd>
+        <dt>Education</dt><dd>B.Tech, Electronics &amp; Communication, Rajasthan Technical University</dd>
+      </dl>
     </div>
   </section>
 
-  <section id="impact">
-    <h2>Selected impact</h2>
-    <div class="projects">
-      <div class="project">
-        <div class="metric">22% <small>fewer fraudulent transactions</small></div>
-        <h3>Fraud pattern analysis</h3>
-        <p>Analysed 5M+ transaction records in SQL and Python to identify fraud patterns that fed into controls.</p>
-        <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Fraud Analytics</span></div>
+  <!-- Skills evidence · Model -->
+  <section class="grid row3">
+    <div class="card">
+      <h2>Skills: where each was used</h2>
+      <p class="sub">● = used in that role, per the resume. Hover a dot for the evidence.</p>
+      <table class="matrix" id="matrix"></table>
+    </div>
+
+    <div class="card model">
+      <h2>Model performance</h2>
+      <p class="sub">Economic Capital prediction model (Random Forest)</p>
+      <div class="pair">
+        <div><div class="big">86%</div><div class="cap">Accuracy</div><div class="meter" aria-hidden="true"><span style="width:86%"></span></div></div>
+        <div><div class="big">11%</div><div class="cap">MAPE (mean abs. % error) · lower is better</div></div>
       </div>
-      <div class="project">
-        <div class="metric">86% <small>accuracy · 11% MAPE</small></div>
-        <h3>Economic Capital prediction model</h3>
-        <p>Built a Random Forest model to predict Economic Capital, evaluated on accuracy and MAPE.</p>
-        <div class="tags"><span class="tag">Random Forest</span><span class="tag">Model Evaluation</span></div>
-      </div>
-      <div class="project">
-        <div class="metric">IFRS 9 <small>compliant</small></div>
-        <h3>PD scorecards</h3>
-        <p>Developed probability-of-default scorecards for wholesale and retail portfolios using linear regression, in line with IFRS 9.</p>
-        <div class="tags"><span class="tag">PD Scorecard</span><span class="tag">Linear Regression</span><span class="tag">IFRS 9</span></div>
-      </div>
-      <div class="project">
-        <div class="metric">Early <small>delinquency signals</small></div>
-        <h3>Customer risk segmentation</h3>
-        <p>Segmented customers by credit score, DPD trends, repayment behaviour, utilisation and transaction frequency to flag those moving into delinquency buckets.</p>
-        <div class="tags"><span class="tag">Segmentation</span><span class="tag">DPD Analysis</span></div>
-      </div>
-      <div class="project">
-        <div class="metric">25% <small>faster ticket closure</small></div>
-        <h3>Service operations RCA</h3>
-        <p>Root cause analysis on delayed service requests and recurring complaints at Reliance; trend analysis also cut service pendency by 15%.</p>
-        <div class="tags"><span class="tag">Root Cause Analysis</span><span class="tag">Power BI</span></div>
-      </div>
-      <div class="project">
-        <div class="metric">Automated <small>MIS reporting</small></div>
-        <h3>Power BI KPI dashboards</h3>
-        <p>Built automated Power BI dashboards and standardised credit risk KPIs across 100% of active portfolios, replacing manual MIS preparation.</p>
-        <div class="tags"><span class="tag">Power BI</span><span class="tag">KPI Design</span></div>
-      </div>
+      <h2 style="margin-top:14px">Also built</h2>
+      <ul>
+        <li>PD scorecards for <b>wholesale and retail</b> portfolios (linear regression, IFRS 9)</li>
+        <li>Customer segmentation to flag accounts <b>moving into delinquency buckets</b></li>
+        <li>SQL + SAS <b>ETL pipelines</b> that cut data processing time</li>
+        <li>Automated <b>Power BI KPI dashboards</b> replacing manual MIS</li>
+      </ul>
     </div>
   </section>
 
-  <section id="experience">
-    <h2>Experience</h2>
-    <div class="timeline">
-      <div class="job">
-        <div class="job-head"><h3>Data Analyst <span class="org">· Intelligic Software Pvt Ltd</span></h3><span class="when">Jun 2025 – Present</span></div>
-        <div class="focus">Account Origination and Portfolio Performance</div>
+  <!-- Case studies -->
+  <section class="grid cases" aria-label="Case studies">
+    <article class="card case">
+      <div class="res">−22% <small>fraudulent transactions</small></div>
+      <h3>Fraud pattern analysis</h3>
+      <dl><dt>Problem</dt><dd>Fraud hidden in a high-volume transaction stream</dd>
+          <dt>Action</dt><dd>Analysed 5M+ transaction records in SQL and Python to identify fraud patterns</dd>
+          <dt>Result</dt><dd>22% reduction in fraudulent transactions</dd></dl>
+      <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Fraud analytics</span></div>
+    </article>
+    <article class="card case">
+      <div class="res">86% <small>accuracy · 11% MAPE</small></div>
+      <h3>Economic Capital prediction</h3>
+      <dl><dt>Problem</dt><dd>Estimate capital needs for portfolio risk</dd>
+          <dt>Action</dt><dd>Built and evaluated a Random Forest prediction model</dd>
+          <dt>Result</dt><dd>86% accuracy, 11% MAPE</dd></dl>
+      <div class="tags"><span class="tag">Random Forest</span><span class="tag">Model evaluation</span></div>
+    </article>
+    <article class="card case">
+      <div class="res">IFRS 9 <small>compliant scorecards</small></div>
+      <h3>PD scorecards</h3>
+      <dl><dt>Problem</dt><dd>Probability-of-default estimates for credit decisions</dd>
+          <dt>Action</dt><dd>Developed PD scorecards for wholesale and retail portfolios using linear regression</dd>
+          <dt>Result</dt><dd>Models in line with IFRS 9 guidelines</dd></dl>
+      <div class="tags"><span class="tag">PD scorecard</span><span class="tag">Linear regression</span><span class="tag">IFRS 9</span></div>
+    </article>
+    <article class="card case">
+      <div class="res">100% <small>of active portfolios</small></div>
+      <h3>Credit risk KPI standardisation</h3>
+      <dl><dt>Problem</dt><dd>Inconsistent risk metrics and manual MIS</dd>
+          <dt>Action</dt><dd>Standardised performance, delinquency and loss KPIs; automated Power BI dashboards</dd>
+          <dt>Result</dt><dd>Risk visibility across all active portfolios; less manual MIS work</dd></dl>
+      <div class="tags"><span class="tag">Power BI</span><span class="tag">KPI design</span></div>
+    </article>
+    <article class="card case">
+      <div class="res">−25% <small>ticket closure time</small></div>
+      <h3>Service operations RCA</h3>
+      <dl><dt>Problem</dt><dd>Delayed service requests and recurring complaints</dd>
+          <dt>Action</dt><dd>Cleaned complaint data; root cause analysis; district-level Power BI dashboards</dd>
+          <dt>Result</dt><dd>25% faster ticket closure</dd></dl>
+      <div class="tags"><span class="tag">RCA</span><span class="tag">Power BI</span></div>
+    </article>
+    <article class="card case">
+      <div class="res">−15% <small>service pendency</small></div>
+      <h3>Pendency trend analysis</h3>
+      <dl><dt>Problem</dt><dd>Growing backlog of pending service cases</dd>
+          <dt>Action</dt><dd>Trend analysis and KPI tracking of volumes, pending cases and resolution rates</dd>
+          <dt>Result</dt><dd>15% lower overall service pendency</dd></dl>
+      <div class="tags"><span class="tag">Trend analysis</span><span class="tag">MIS reporting</span></div>
+    </article>
+  </section>
+
+  <!-- Full experience -->
+  <section class="grid">
+    <div class="card">
+      <h2>Experience detail</h2>
+      <p class="sub">Click a role to expand</p>
+      <details open>
+        <summary><span>Data Analyst · Intelligic Software Pvt Ltd <span class="when">· Account Origination and Portfolio Performance</span></span><span class="when">Jun 2025 – Present</span></summary>
         <ul>
           <li>Designed and implemented ETL processes in SQL and SAS, reducing data processing time.</li>
           <li>Developed PD scorecard models for wholesale and retail portfolios using linear regression, in compliance with IFRS 9.</li>
@@ -217,49 +298,183 @@
           <li>Segmented customers by credit score, DPD trends, repayment behaviour, utilisation and transaction frequency to flag customers moving into delinquency buckets.</li>
           <li>Analysed 5M+ transaction records in SQL and Python to find fraud patterns, cutting fraudulent transactions by 22%.</li>
           <li>Standardised credit risk KPIs across portfolio performance, delinquency and loss metrics, covering 100% of active portfolios.</li>
-          <li>Built automated Power BI KPI dashboards that reduced manual MIS preparation and improved ad hoc reporting.</li>
+          <li>Built automated Power BI KPI dashboards, reducing manual MIS preparation and improving ad hoc reporting.</li>
         </ul>
-      </div>
-      <div class="job">
-        <div class="job-head"><h3>Data Analyst <span class="org">· Reliance Industries Ltd.</span></h3><span class="when">Aug 2021 – May 2025</span></div>
+      </details>
+      <details>
+        <summary><span>Data Analyst · Reliance Industries Ltd.</span><span class="when">Aug 2021 – May 2025</span></summary>
         <ul>
           <li>Built interactive Power BI dashboards for district-level operational performance, service delivery and business KPIs.</li>
           <li>Cleaned, transformed and analysed service request and complaint data to find operational bottlenecks.</li>
+          <li>Developed MIS reports and KPI dashboards for request volumes, pending cases, resolution rates and ticket closure.</li>
           <li>Ran root cause analysis on delayed requests and recurring complaints, cutting ticket closure time by 25%.</li>
           <li>Used trend analysis to bring overall service pendency down by 15%.</li>
-          <li>Delivered customised reports to regional operations teams and business stakeholders.</li>
         </ul>
-      </div>
-      <div class="job">
-        <div class="job-head"><h3>Project Coordinator <span class="org">· Veloce Tech Information Pvt. Ltd</span></h3><span class="when">Aug 2020 – May 2021</span></div>
+      </details>
+      <details>
+        <summary><span>Project Coordinator · Veloce Tech Information Pvt. Ltd</span><span class="when">Aug 2020 – May 2021</span></summary>
         <ul>
-          <li>Built Advanced Excel performance trackers and automated recurring reports with PivotTables, Power Query and VLOOKUP.</li>
+          <li>Built Advanced Excel performance trackers; automated recurring reports with PivotTables, Power Query and VLOOKUP.</li>
           <li>Cleaned, validated and consolidated data from multiple sources into consistent reporting datasets.</li>
-          <li>Created Excel dashboards and MIS reports to track KPIs and spot performance trends.</li>
+          <li>Created Excel dashboards and MIS reports; comparative and trend analysis to find performance gaps.</li>
         </ul>
-      </div>
+      </details>
     </div>
   </section>
 
-  <section id="education">
-    <h2>Education</h2>
-    <div class="edu">
-      <h3>B.Tech, Electronics &amp; Communication</h3>
-      <p>Jaipur Engineering College, Rajasthan Technical University · Jaipur, India</p>
-    </div>
-  </section>
-
-  <div id="contact" class="contact">
-    <h2>Let's talk</h2>
-    <p>I'm open to Data Analyst, Credit Risk Analyst and Risk Analytics roles in Bengaluru, hybrid or remote.</p>
-    <div class="btns">
-      <a class="btn primary" href="mailto:singhcavivek@gmail.com">singhcavivek@gmail.com</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/vivek-singh-07110a173/" target="_blank" rel="noopener">LinkedIn profile</a>
-    </div>
-  </div>
+  <footer>© <span id="yr">2026</span> Vivek Singh · All figures are from my resume · <a href="mailto:singhcavivek@gmail.com">singhcavivek@gmail.com</a></footer>
 </div>
 
-<footer>© <span id="y">2026</span> Vivek Singh</footer>
-<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const tip = document.getElementById('tip');
+  function el(name, attrs, parent, text) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function showTip(html, ev) {
+    tip.innerHTML = html; tip.style.opacity = 1;
+    const x = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+    const y = Math.max(ev.clientY - tip.offsetHeight - 10, 8);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function hideTip() { tip.style.opacity = 0; }
+  function bindTip(node, html, mark) {
+    node.addEventListener('mousemove', e => { showTip(html, e); if (mark) mark.classList.add('on'); });
+    node.addEventListener('mouseleave', () => { hideTip(); if (mark) mark.classList.remove('on'); });
+  }
+  const css = getComputedStyle(document.documentElement);
+  const C = n => css.getPropertyValue(n).trim();
+
+  // ---- Impact: ranked horizontal bars, one series, single % axis ----
+  function fitSvg(svg, H) {
+    const W = Math.max(260, Math.round(svg.getBoundingClientRect().width) || 360);
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    Array.from(svg.children).forEach(n => { if (n.tagName !== 'title') n.remove(); });
+    return W;
+  }
+
+  function impact() {
+    const data = [
+      { k: 'Ticket closure time', v: 25, where: 'Reliance Industries · root cause analysis' },
+      { k: 'Fraudulent transactions', v: 22, where: 'Intelligic Software · 5M+ transactions' },
+      { k: 'Service pendency', v: 15, where: 'Reliance Industries · trend analysis' }
+    ];
+    const svg = document.getElementById('impact');
+    const W = fitSvg(svg, 250), left = 8, right = 44, top = 6, rowH = 74, barH = 18, max = 30;
+    const x = v => left + (W - left - right) * v / max;
+    [0, 10, 20, 30].forEach(t => {
+      el('line', { x1: x(t), x2: x(t), y1: top, y2: top + rowH * data.length, class: 'gridline' }, svg);
+      el('text', { x: x(t), y: top + rowH * data.length + 14, 'text-anchor': 'middle', class: 'tick' }, svg, t + '%');
+    });
+    data.forEach((d, i) => {
+      const y = top + i * rowH;
+      el('text', { x: left, y: y + 16, class: 'lbl' }, svg, d.k);
+      const g = el('g', {}, svg);
+      const hit = el('rect', { x: 0, y: y, width: W, height: rowH - 4, class: 'hit' }, g);
+      const bar = el('path', { d: roundedRight(x(0), y + 26, x(d.v) - x(0), barH, 4), fill: C('--series-1'), class: 'mark' }, g);
+      el('text', { x: x(d.v) + 6, y: y + 26 + barH - 4, class: 'val' }, g, '−' + d.v + '%');
+      bindTip(hit, '<b>' + d.k + ': −' + d.v + '%</b><br>' + d.where, bar);
+    });
+    el('line', { x1: x(0), x2: x(0), y1: top, y2: top + rowH * data.length, class: 'baseline' }, svg);
+  }
+
+  function roundedRight(x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    return 'M' + x + ',' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r) +
+           'V' + (y + h - r) + 'Q' + (x + w) + ',' + (y + h) + ' ' + (x + w - r) + ',' + (y + h) + 'H' + x + 'Z';
+  }
+
+  // ---- Career timeline: Gantt bars on one time axis, current role emphasised ----
+  function timeline() {
+    const now = new Date();
+    const roles = [
+      { t: 'Project Coordinator', org: 'Veloce Tech', s: new Date(2020, 7, 1), e: new Date(2021, 4, 31), focus: 'Excel trackers, MIS, data consolidation' },
+      { t: 'Data Analyst', org: 'Reliance Industries', s: new Date(2021, 7, 1), e: new Date(2025, 4, 31), focus: 'Power BI, RCA, service KPIs' },
+      { t: 'Data Analyst', org: 'Intelligic Software', s: new Date(2025, 5, 1), e: now, focus: 'Credit risk: PD, IFRS 9, fraud, EC model', current: true }
+    ];
+    const svg = document.getElementById('timeline');
+    const W = fitSvg(svg, 250), left = 8, right = 12, top = 4, rowH = 74, barH = 18;
+    const y0 = 2020, y1 = now.getFullYear() + 1;
+    const t0 = new Date(y0, 0, 1).getTime(), t1 = new Date(y1, 0, 1).getTime();
+    const x = d => left + (W - left - right) * (d.getTime() - t0) / (t1 - t0);
+    const fmt = d => d.toLocaleString('en-GB', { month: 'short', year: 'numeric' });
+    for (let yr = y0; yr <= y1; yr++) {
+      const xx = x(new Date(yr, 0, 1));
+      el('line', { x1: xx, x2: xx, y1: top, y2: top + rowH * roles.length, class: 'gridline' }, svg);
+      el('text', { x: xx, y: top + rowH * roles.length + 14, 'text-anchor': 'middle', class: 'tick' }, svg, "'" + String(yr).slice(2));
+    }
+    roles.forEach((r, i) => {
+      const y = top + i * rowH;
+      const xs = x(r.s), xe = x(r.e);
+      const anchorRight = xs > W * 0.55;
+      el('text', { x: anchorRight ? xe : xs, y: y + 14, 'text-anchor': anchorRight ? 'end' : 'start', class: 'lbl' }, svg,
+         r.t + ' · ' + r.org + (r.current ? ' (current)' : ''));
+      const g = el('g', {}, svg);
+      const hit = el('rect', { x: 0, y: y, width: W, height: rowH - 4, class: 'hit' }, g);
+      const bar = el('rect', { x: xs, y: y + 22, width: Math.max(xe - xs, 4), height: barH, rx: 4,
+                               fill: r.current ? C('--series-1') : C('--muted-mark'), class: 'mark' }, g);
+      const months = Math.round((r.e - r.s) / (1000 * 60 * 60 * 24 * 30.44));
+      el('text', { x: anchorRight ? xe : xs, y: y + 22 + barH + 13, 'text-anchor': anchorRight ? 'end' : 'start', class: 'lbl-2' }, g,
+         fmt(r.s) + ' – ' + (r.current ? 'Present' : fmt(r.e)));
+      bindTip(hit, '<b>' + r.t + ', ' + r.org + '</b><br>' + fmt(r.s) + ' – ' + (r.current ? 'Present' : fmt(r.e)) +
+                   ' (' + months + ' months)<br>' + r.focus, bar);
+    });
+  }
+  function drawCharts() { impact(); timeline(); }
+  drawCharts();
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawCharts, 150); });
+
+  // ---- Skills evidence matrix ----
+  (function matrix() {
+    const cols = ['Intelligic', 'Reliance', 'Veloce'];
+    const groups = [
+      ['Tools', [
+        ['SQL', ['ETL in SQL; analysed 5M+ transactions', '', '']],
+        ['Python (Pandas, NumPy)', ['Fraud pattern analysis on 5M+ transactions', '', '']],
+        ['SAS', ['ETL processes in SQL and SAS', '', '']],
+        ['Power BI', ['Automated KPI dashboards replacing manual MIS', 'District-level operational dashboards', '']],
+        ['Advanced Excel / Power Query', ['', '', 'Performance trackers; PivotTables, Power Query, VLOOKUP']]
+      ]],
+      ['Credit risk & modelling', [
+        ['PD scorecards / IFRS 9', ['Wholesale + retail PD scorecards, IFRS 9', '', '']],
+        ['Random Forest / regression', ['EC model 86% accuracy; linear-regression PD', '', '']],
+        ['Delinquency / DPD segmentation', ['Flagged customers moving into delinquency buckets', '', '']],
+        ['Fraud analytics', ['22% fewer fraudulent transactions', '', '']]
+      ]],
+      ['Analysis & reporting', [
+        ['ETL & data cleaning', ['SQL/SAS ETL pipelines', 'Cleaned service request & complaint data', 'Cleaned and consolidated multi-source data']],
+        ['Root cause & trend analysis', ['', 'RCA: −25% closure time; trends: −15% pendency', 'Comparative and trend analysis']],
+        ['KPI dashboards & MIS', ['Standardised KPIs on 100% of portfolios', 'MIS reports and KPI tracking', 'Excel dashboards and MIS reports']]
+      ]]
+    ];
+    const t = document.getElementById('matrix');
+    let h = '<thead><tr><th scope="col">Skill</th>' + cols.map(c => '<th scope="col">' + c + '</th>').join('') + '</tr></thead><tbody>';
+    groups.forEach(([g, rows]) => {
+      h += '<tr class="grp"><td colspan="4">' + g + '</td></tr>';
+      rows.forEach(([skill, ev]) => {
+        h += '<tr><td>' + skill + '</td>' + ev.map((e, i) => e
+          ? '<td><span class="dot" tabindex="0" data-tip="<b>' + skill + ' · ' + cols[i] + '</b><br>' + e + '" aria-label="' + skill + ' used at ' + cols[i] + ': ' + e + '"></span></td>'
+          : '<td><span class="none" aria-label="not listed">–</span></td>').join('') + '</tr>';
+      });
+    });
+    t.innerHTML = h + '</tbody>';
+    t.querySelectorAll('.dot').forEach(d => {
+      d.addEventListener('mousemove', e => showTip(d.dataset.tip, e));
+      d.addEventListener('mouseleave', hideTip);
+      d.addEventListener('focus', () => { const r = d.getBoundingClientRect(); showTip(d.dataset.tip, { clientX: r.right, clientY: r.top }); });
+      d.addEventListener('blur', hideTip);
+    });
+  })();
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
